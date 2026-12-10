@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827"><meta name="description" content="TAMU — Beden, İlim, Hikmet">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+  <title>TAMU</title>
+</head>
+<body><main class="app">
+  <header class="topbar"><div class="brand"><img class="brand-mark" src="icon.svg" alt="Tulpar amblemi"><div><div class="eyebrow">BEDEN · İLİM · HİKMET</div><h1>TAMU</h1></div></div><div class="rank-pill" id="rankPill">PİYADE ER</div></header>
+  <section class="quote-card"><div class="quote-kicker">BUGÜNÜN TARİHÎ HATIRASI</div><blockquote id="quoteText">Yükleniyor…</blockquote><div class="quote-source" id="quoteSource"></div><div class="quote-note" id="quoteNote"></div><a class="quote-link" id="quoteLink" target="_blank" rel="noopener" hidden>Kaynak aktarımını oku ↗</a></section>
+  <section class="welcome"><div><div class="eyebrow">BÜTÜNCÜL EĞİTİM PROGRAMI</div><h2>Bilgini derinleştir. Becerini geliştir. Üret.</h2><p>Akademik yaklaşım · Dengeli müfredat · Günlük 120 dakika</p></div></section>
+  <section class="stats">
+    <article class="stat-card"><span>BUGÜNKÜ ÜP</span><strong id="todayScore">0</strong></article>
+    <article class="stat-card"><span>TOPLAM ÜP</span><strong id="totalXp">0</strong></article>
+    <article class="stat-card"><span>SONRAKİ RÜTBE</span><strong class="next-rank" id="nextRank">ONBAŞI</strong><div class="progress"><i id="progressBar"></i></div><small id="rankProgress">0 / 100 ÜP</small></article>
+  </section>
+
+  <section class="panel"><div class="section-heading"><div><div class="eyebrow">EĞİTİM MİMARİSİ</div><h2>Beş kürsü</h2></div><span class="muted">Dengeli model</span></div>
+    <div class="chair-grid">
+      <article class="chair"><b>01 · GYMNASIUM</b><strong>Beden ve irade</strong><p>Kuvvet, kondisyon, hareketlilik, toparlanma ve doğa becerileri.</p></article>
+      <article class="chair"><b>02 · HUMANITAS</b><strong>Tarih ve insan</strong><p>Tarih, arkeoloji, felsefe, edebiyat, retorik ve kaynak eleştirisi.</p></article>
+      <article class="chair"><b>03 · İLİM</b><strong>Fen ve keşif</strong><p>Matematik, fizik, biyoloji, astronomi, bilim tarihi ve teknoloji.</p></article>
+      <article class="chair"><b>04 · ATELIER</b><strong>Sanat ve üretim</strong><p>Çizim, anatomi, perspektif, sanat tarihi, tasarım ve zanaat.</p></article>
+      <article class="chair"><b>05 · HİKMET</b><strong>Düşünce ve karakter</strong><p>Etik, mantık, eleştirel düşünme, yazma, tartışma ve öz değerlendirme.</p></article>
+    </div>
+  </section>
+
+  <section class="panel"><div class="section-heading"><div><div class="eyebrow">GÜNLÜK DERS PLANI</div><h2>120 dakikalık çalışma</h2></div><span class="muted">Esnek bloklar</span></div>
+    <div class="time-blocks">
+      <div><span>25 DK</span><b>Gymnasium</b><small>Hareket / kuvvet / kondisyon</small></div>
+      <div><span>25 DK</span><b>Humanitas</b><small>Okuma / kaynak inceleme</small></div>
+      <div><span>25 DK</span><b>İlim</b><small>Kavram / problem / gözlem</small></div>
+      <div><span>25 DK</span><b>Atelier</b><small>Çizim / uygulama / üretim</small></div>
+      <div><span>20 DK</span><b>Hikmet</b><small>Not / tartışma / düşünme</small></div>
+    </div>
+    <p class="hint">Bu bir günlük hedef dağılımıdır; her gün beş alanın tamamını yapmak zorunda değilsin. Haftalık çizelge alanları dönüşümlü işler. Fiziksel toparlanma günleri programa dahildir.</p>
+  </section>
+
+  <section class="panel"><div class="section-heading"><div><div class="eyebrow">12 HAFTALIK MÜFREDAT</div><h2>Birinci dönem: Temel insan eğitimi</h2></div></div>
+    <div class="syllabus" id="syllabus"></div>
+  </section>
+
+  <section class="panel"><div class="section-heading"><div><div class="eyebrow">GÜNLÜK UYGULAMA</div><h2>Bugünün görevleri</h2></div><span class="muted" id="dateLabel"></span></div>
+    <div id="taskList" class="task-list"></div><p class="hint">Her tamamlanan görev Ülgen Point kazandırır. İşareti kaldırırsan puan geri alınır.</p>
+  </section>
+
+  <section class="panel"><div class="eyebrow">KENDİ DERSİNİ EKLE</div><h2>Kişisel görev oluştur</h2>
+    <form id="addTaskForm" class="add-task-form"><input id="newTaskName" maxlength="70" placeholder="Örn. Aristoteles'ten 10 sayfa oku" required><div class="add-task-row"><label for="newTaskXp">ÜP</label><input id="newTaskXp" type="number" min="5" max="100" step="5" value="15"><button class="button" type="submit">Görev ekle +</button></div></form>
+    <div id="customTaskList" class="task-list"></div><p class="hint">Kişisel görevlerine 5–100 ÜP arasında değer verebilirsin. Puanı emeğe ve çıktıya göre belirle.</p>
+  </section>
+
+  <section class="panel"><div class="section-heading"><div><div class="eyebrow">HAFTALIK SEMİNER VE ATÖLYE</div><h2>Yedi günlük rota</h2></div><span class="muted" id="weekProgress">0/7 gün</span></div><div id="weekList" class="week-list"></div></section>
+
+  <section class="panel"><div class="eyebrow">GÜN SONU DEFTERİ</div><h2>Öğrenme günlüğü</h2><textarea id="journal" rows="4" placeholder="Bugün hangi kavramı öğrendim? Hangi kanıt beni ikna etti? Ne ürettim? Yarın neyi sorgulayacağım?"></textarea><div class="save-row"><span class="muted" id="saveStatus">Notların bu cihazda saklanır.</span><button class="button secondary" id="saveNote" type="button">Notu kaydet</button></div></section>
+
+
+  <section class="panel">
+    <div class="section-heading">
+      <div><div class="eyebrow">AKADEMİK ARAŞTIRMA</div><h2>Kaynak Araştırma Merkezi</h2></div>
+      <span class="muted">İnternet gerekli</span>
+    </div>
+    <p class="hint">OpenAlex ve Crossref üzerinde akademik yayın ara. Sonuçları incele, DOI veya yayın bağlantısını aç ve seçtiğin künyeyi TAMU kaynakçana kaydet.</p>
+    <form id="sourceSearchForm" class="source-search">
+      <input id="sourceQuery" maxlength="180" placeholder="Örn. Troy archaeology Late Bronze Age" required>
+      <div class="source-search-options">
+        <select id="sourceLanguage" aria-label="Arama dili">
+          <option value="any">Tüm diller</option><option value="en">İngilizce</option><option value="tr">Türkçe</option>
+        </select>
+        <button class="button" id="sourceSearchButton" type="submit">Kaynak ara</button>
+      </div>
+    </form>
+    <div class="quick-searches">
+      <span class="muted">Örnek araştırma konuları:</span>
+      <button type="button" class="topic-chip" data-query="Troy archaeology Late Bronze Age">Troya arkeolojisi</button>
+      <button type="button" class="topic-chip" data-query="ancient Greek paideia gymnasium education">Paideia ve Gymnasium</button>
+      <button type="button" class="topic-chip" data-query="Islamic Golden Age astronomy mathematics">İslam bilim tarihi</button>
+      <button type="button" class="topic-chip" data-query="Renaissance drawing perspective anatomy">Rönesans sanatı</button>
+    </div>
+    <div id="sourceStatus" class="muted" aria-live="polite">Aramak istediğin konuyu yaz. Sonuçlar çevrimiçi kataloglardan alınır.</div>
+    <div id="sourceResults" class="source-results"></div>
+    <div class="external-searches">
+      <span class="muted">Diğer kataloglarda ara:</span>
+      <a id="scholarLink" href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar ↗</a>
+      <a id="worldcatLink" href="https://search.worldcat.org/" target="_blank" rel="noopener">WorldCat ↗</a>
+      <a id="dergiparkLink" href="https://dergipark.org.tr/" target="_blank" rel="noopener">DergiPark ↗</a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="section-heading"><div><div class="eyebrow">KİŞİSEL BİBLİYOGRAFYA</div><h2>Kaynakçan</h2></div><span class="muted" id="savedSourceCount">0 kaynak</span></div>
+    <div id="savedSources" class="saved-sources"><div class="empty-state">Henüz kaynak kaydetmedin.</div></div>
+  </section>
+
+  <section class="panel archive-panel">
+    <div class="section-heading">
+      <div><div class="eyebrow">KİŞİSEL ARŞİV VE PORTFOLYO</div><h2>Çalışmalarım</h2></div>
+      <span class="muted" id="archiveCount">0 eser</span>
+    </div>
+    <p class="hint">Araştırmalarını, çizimlerini, deney kayıtlarını ve dönem projelerini sakla. Dosyalar bu tarayıcının yerel veritabanına kaydedilir.</p>
+    <form id="archiveForm" class="archive-form">
+      <label>Çalışmanın adı<input id="archiveTitle" maxlength="100" placeholder="Örn. Troya: Arkeolojik katmanlar araştırması" required></label>
+      <div class="archive-form-grid">
+        <label>Kürsü<select id="archiveChair"><option>Humanitas</option><option>Gymnasium</option><option>İlim</option><option>Atelier</option><option>Hikmet</option><option>Disiplinlerarası</option></select></label>
+        <label>Dönem<select id="archiveTerm"><option>1. Dönem · Temel İnsan Eğitimi</option><option>2. Dönem</option><option>3. Dönem</option><option>Bağımsız çalışma</option></select></label>
+      </div>
+      <label>Çalışma türü<select id="archiveKind"><option>Araştırma / makale</option><option>Sanat eseri / çizim</option><option>Deney / gözlem</option><option>Okuma notu</option><option>Sunum</option><option>Bitirme projesi</option><option>Diğer</option></select></label>
+      <label>Kısa açıklama<textarea id="archiveDescription" rows="3" maxlength="1200" placeholder="Araştırma sorusu, kullandığın kaynaklar, öğrendiklerin veya öz değerlendirmen…"></textarea></label>
+      <label class="file-picker">Dosya seç<input id="archiveFile" type="file" required accept=".pdf,.doc,.docx,.odt,.rtf,.txt,.md,.png,.jpg,.jpeg,.webp,.gif,.svg,.mp3,.wav,.mp4,.mov,.csv,.xls,.xlsx,.ppt,.pptx"></label>
+      <div class="archive-options"><label class="inline-check"><input id="archivePortfolio" type="checkbox"> Portfolyomda göster</label><button class="button" type="submit" id="archiveSubmit">Arşive kaydet</button></div>
+      <div class="muted" id="archiveStatus">Dosyalar bu cihazda saklanır; yedek almanı öneririz.</div>
+    </form>
+    <div class="archive-tools">
+      <button class="filter-chip active" type="button" data-filter="all">Tüm çalışmalar</button>
+      <button class="filter-chip" type="button" data-filter="portfolio">Portfolyo</button>
+    </div>
+    <div id="archiveList" class="archive-list"><div class="empty-state">Henüz arşivinde çalışma yok. İlk dosyanı ekleyebilirsin.</div></div>
+    <div class="backup-row">
+      <button class="button secondary" id="exportBackup" type="button">Arşiv yedeğini dışa aktar</button>
+      <label class="button secondary import-button">Yedek içe aktar<input id="importBackup" type="file" accept="application/json,.json"></label>
+    </div>
+    <p class="hint">Yedek dosyası; çalışmalarını, ekli dosyalarını ve kaynakçanı başka cihaza taşımana yardımcı olur. Yedekleri güvenli bir yerde sakla.</p>
+  </section>
+
+
+  <section class="panel nutrition-panel">
+    <div class="section-heading">
+      <div><div class="eyebrow">GYMNASIUM · PERFORMANS BESLENMESİ</div><h2>Beslenme ve iyi oluş</h2></div>
+      <span class="muted" id="nutritionDate"></span>
+    </div>
+    <p class="hint">Hedefimiz kuvvet, kondisyon ve toparlanmayı desteklemek. Kalori hedefi bir sınav değildir; az yemek veya öğün atlamak puan kazandırmaz.</p>
+    <div class="nutrition-stats">
+      <article class="nutrition-stat"><span>ENERJİ</span><strong id="nutritionCalories">0</strong><small>kcal · tahmini</small></article>
+      <article class="nutrition-stat"><span>PROTEİN</span><strong id="nutritionProtein">0 g</strong><small>Günlük toplam</small></article>
+      <article class="nutrition-stat"><span>KARBONHİDRAT</span><strong id="nutritionCarbs">0 g</strong><small>Günlük toplam</small></article>
+      <article class="nutrition-stat"><span>YAĞ</span><strong id="nutritionFat">0 g</strong><small>Günlük toplam</small></article>
+    </div>
+    <div class="nutrition-target" id="nutritionTargetSummary">Kişisel hedeflerini Ayarlar bölümünden belirle.</div>
+    <div class="nutrition-water">
+      <div class="section-heading"><b>Su takibi</b><span id="waterSummary">0 / 2.0 L</span></div>
+      <div class="water-controls"><button type="button" id="waterMinus" class="small-control">−</button><div class="water-track"><i id="waterBar"></i></div><button type="button" id="waterPlus" class="small-control">+ 250 ml</button></div>
+    </div>
+    <div class="nutrition-form-wrap">
+      <h3>Öğün kaydı ekle</h3>
+      <form id="mealForm" class="meal-form">
+        <label>Öğün<select id="mealType"><option>Kahvaltı</option><option>Öğle</option><option>Akşam</option><option>Ara öğün</option><option>Antrenman öncesi</option><option>Antrenman sonrası</option></select></label>
+        <label>Yiyecek / içecek<input id="mealName" maxlength="100" placeholder="Örn. 2 yumurta, peynir, tam buğday ekmeği" required></label>
+        <div class="meal-input-grid">
+          <label>Kalori (kcal)<input id="mealKcal" type="number" min="0" max="5000" step="1" placeholder="Yaklaşık" required></label>
+          <label>Protein (g)<input id="mealProtein" type="number" min="0" max="500" step="0.1" placeholder="İsteğe bağlı"></label>
+          <label>Karbonhidrat (g)<input id="mealCarbs" type="number" min="0" max="700" step="0.1" placeholder="İsteğe bağlı"></label>
+          <label>Yağ (g)<input id="mealFat" type="number" min="0" max="300" step="0.1" placeholder="İsteğe bağlı"></label>
+        </div>
+        <label class="inline-check"><input id="mealEstimate" type="checkbox" checked> Besin değerleri tahminidir</label>
+        <button class="button" id="mealSubmit" type="submit">Öğünü kaydet</button>
+      </form>
+      <p class="hint">İlk sürümde değerleri etiketten veya güvenilir bir besin kaynağından giriyorsun. Otomatik fotoğraf tanıma ve veri tabanı entegrasyonu sonraki aşama.</p>
+    </div>
+    <div class="section-heading meal-heading"><h3>Bugünkü öğünler</h3><span class="muted" id="mealCount">0 kayıt</span></div>
+    <div id="mealList" class="meal-list"><div class="empty-state">Bugün henüz öğün kaydı yok.</div></div>
+    <div class="nutrition-bottom">
+      <label class="inline-check"><input type="checkbox" id="nutritionBalanced"> Bugün dengeli öğünler oluşturmaya özen gösterdim</label>
+      <label class="inline-check"><input type="checkbox" id="nutritionWorkoutMeal"> Antrenman öncesi/sonrası beslenmeme dikkat ettim</label>
+      <div class="nutrition-points" id="nutritionPoints">Beslenme bonusu: 0 / 15 ÜP</div>
+    </div>
+    <div class="nutrition-settings">
+      <details>
+        <summary>Performans hedeflerimi düzenle</summary>
+        <form id="nutritionTargetsForm" class="meal-input-grid target-grid">
+          <label>Günlük enerji hedefi (kcal)<input id="targetCalories" type="number" min="1000" max="6000" step="50"></label>
+          <label>Protein hedefi (g)<input id="targetProtein" type="number" min="20" max="350" step="5"></label>
+          <label>Karbonhidrat hedefi (g)<input id="targetCarbs" type="number" min="30" max="800" step="5"></label>
+          <label>Yağ hedefi (g)<input id="targetFat" type="number" min="20" max="250" step="5"></label>
+          <label>Su hedefi (L)<input id="targetWater" type="number" min="0.5" max="8" step="0.25"></label>
+          <button class="button" type="submit">Hedefleri kaydet</button>
+        </form>
+        <p class="hint">Bunlar kişisel takip hedefleridir, tıbbi reçete değildir. Performans, antrenman yükü, iklim ve bireysel ihtiyaçlara göre değişebilir. Kişisel hedef belirlerken gerekirse diyetisyenden destek al.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="panel"><div class="section-heading"><div><div class="eyebrow">TERFİ CETVELİ</div><h2>Rütbe yolculuğun</h2></div></div><p class="hint rank-disclaimer">Rütbeler oyunlaştırılmış ilerleme adlarıdır; gerçek askerî terfi sistemi değildir.</p><div id="rankList" class="rank-list"></div></section>
+  <footer>TAMU BETA 0.5 · TULPAR · ÜLGEN POINT · Kayıtlar bu cihazda saklanır.</footer>
+</main><script src="app.js"></script></body></html>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="TAMU Tulpar amblemi">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1d59a"/><stop offset="1" stop-color="#b9823d"/></linearGradient></defs>
+<rect width="512" height="512" rx="104" fill="#111827"/>
+<g fill="none" stroke="url(#g)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+  <!-- raised, angular horse head and neck -->
+  <path d="M267 352 L232 305 L225 250 L246 205 L281 176 L322 170 L349 143 L359 184 L392 205 L371 232 L344 241 L332 279 L300 307 L294 365"/>
+  <path d="M281 176 L264 132 L300 151 L322 170"/>
+  <path d="M349 143 L384 118 L375 164"/>
+  <path d="M363 205 L390 196 L405 211 L381 224"/>
+  <path d="M337 245 L360 257 L346 270"/>
+  <path d="M291 307 L322 334 L315 382 L281 406"/>
+  <!-- wing: layered feather geometry -->
+  <path d="M235 246 C186 218 149 177 124 119 C172 137 213 162 244 197"/>
+  <path d="M214 224 C168 212 123 188 82 150 C96 202 136 246 204 267"/>
+  <path d="M202 263 C153 266 111 253 67 224 C88 271 133 302 213 301"/>
+  <path d="M211 299 C169 322 131 332 91 326 C124 363 172 369 235 333"/>
+  <path d="M245 206 L214 162 M224 243 L166 211 M211 282 L142 274 M227 316 L160 340"/>
+  <!-- body / tail -->
+  <path d="M268 353 C231 385 194 393 158 378 C184 415 229 426 278 393"/>
+  <path d="M157 378 L119 399 L140 359"/>
+  <!-- eye and decorative marks -->
+  <path d="M347 207 L355 207"/>
+  <path d="M303 291 L323 302"/>
+</g>
+<path d="M100 438 H412" stroke="#d7a85b" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<text x="256" y="477" fill="#e8c27d" font-family="Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="9" text-anchor="middle">TAMU</text>
+</svg>
