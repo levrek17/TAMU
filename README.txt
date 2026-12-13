@@ -57,3 +57,9 @@ YENİ MODÜL — BESLENME VE PERFORMANS:
 - Yiyeceklerin besin değerleri kullanıcı tarafından girilir; değerler tahminiyse ayrıca işaretlenir.
 - Fotoğraftan yiyecek tanıma veya otomatik besin veri tabanı bağlantısı bu sürümde yoktur.
 - Hedefler varsayılan örnek değerlerle gelir; bunlar kişisel öneri veya tıbbi reçete değildir. Kullanıcı kendi hedefini düzenlemelidir.
+
+
+BETA 0.6 YENİLİKLERİ
+- Tarihî hatıra/düşünce kartı her 30 dakikada otomatik değişir. Aynı yarım saat içinde sayfa yenilense de aynı içerik görünür.
+- Kaynaklı tarih notları ile TAMU tarafından yazılmış özgün düşünceler birbirinden açıkça ayrılır.
+- Kalori ve makro giriş paneli ana arayüzden kaldırılmıştır. Önceki sürümde kazanılmış ÜP toplamı korunur.

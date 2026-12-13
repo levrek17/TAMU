@@ -22,11 +22,20 @@ const syllabus = [
  {weeks:"09–10",title:"Felsefe, mantık ve hikmet",items:["Sokrates, Platon ve Aristoteles'e giriş","Önerme, çıkarım ve safsata","Stoacılık ve etik sorunlar","İslam düşüncesinde akıl, hikmet ve ilim"],output:"Bir felsefi soruya dayanaklı kısa deneme"},
  {weeks:"11–12",title:"Bütünleştirme ve bitirme projesi",items:["Araştırma sorusu oluşturma","Kaynak tarama ve notları sentezleme","Bir görsel/uygulamalı çıktı üretme","Sunum, öz değerlendirme ve sonraki dönem planı"],output:"Araştırma + görsel üretim + sözlü/yazılı sunum"}
 ];
-// These are sourced or explicitly qualified historical snippets, not invented quotations.
+// Tarihî içerik havuzu: kaynaklı tarih notları ve açıkça TAMU tarafından yazılmış düşünceler.
 const quotes = [
- {text:"“Böyle ateş daha kimseler görmüş değildir!”",source:"Osmanlı subayının günlük kaydından aktarılan ifade",note:"25 Nisan 1915 anlatımı. “Meçhul Subay” günlüğünü tanıtan haber aktarımı; tam yazar ve sayfa bilgisi haberde belirtilmiyor.",url:"https://www.timeturk.com/tr/2015/03/18/canakkale-savasi-ni-askerler-gunluklerinde-anlatti.html"},
- {text:"“Kumsal ölü ve yaralılarla darmadağın olmuş.”",source:"Bir İngiliz subayının 25 Nisan 1915 günlüğünden aktarılan ifade",note:"Jonathan King'in “Gelibolu Günlükleri” kitabındaki günlükten haber aktarımı. Çeviri ve günlük sahibinin tam künyesi ayrıca doğrulanmalıdır.",url:"https://www.timeturk.com/tr/2015/03/18/canakkale-savasi-ni-askerler-gunluklerinde-anlatti.html"},
- {text:"“Çanakkale geçilmez.”",source:"Çanakkale savunmasının tarihî hafızasında yer etmiş ifade",note:"Belirli bir hatırat sahibine ait doğrudan alıntı değildir; tarihî slogan/özet ifade olarak sunulur."}
+ {kind:"TARİHÎ HATIRA",text:"“Kumsal ölü ve yaralılarla darmadağın olmuş.”",source:"Bir İngiliz subayının 25 Nisan 1915 günlüğünden aktarılan ifade",note:"Jonathan King'in Gelibolu günlükleri derlemesinden haber aktarımı. Çeviri ve günlük sahibinin tam künyesi ayrıca doğrulanmalıdır.",url:"https://www.timeturk.com/tr/2015/03/18/canakkale-savasi-ni-askerler-gunluklerinde-anlatti.html"},
+ {kind:"TARİHÎ HATIRA",text:"Pîrî Reis, 1513'te Gelibolu'da dünya haritasını hazırladı.",source:"Haritacılık ve denizcilik tarihi · 1513",note:"Haritanın günümüze ulaşan parçası Atlas Okyanusu çevresini gösterir. Pîrî Reis, kullandığı kaynaklar arasında Kolomb'a ait bir haritayı da anar.",url:"https://www.islam.museum/en/invention/piri-reis-map/"},
+ {kind:"TARİHÎ HATIRA",text:"Efes'te bir kütüphane, bir ailenin anısını kamusal bir yapıya dönüştürdü.",source:"Celsus Kütüphanesi · MS 2. yüzyıl",note:"Yapı, Tiberius Julius Celsus Polemaeanus anısına oğlu tarafından yaptırıldı; kitabeler yapının tarihini anlamada temel kanıtlardandır.",url:"https://www.kulturportali.gov.tr/portal/celsus-kutuphanesi"},
+ {kind:"TARİHÎ HATIRA",text:"Hititler ile Mısır arasında yapılan Kadeş Antlaşması'nın metni kil tabletlerde korunmuştur.",source:"Kadeş Antlaşması · Geç Tunç Çağı",note:"Boğazköy arşivindeki tabletler, antlaşmanın Akadca diplomatik metnini de içerir. Antlaşma, bilinen en eski yazılı barış antlaşmalarından biridir.",url:"https://www.unesco.org.tr/Home/Page/1981?slug=Memory+of+the+World+International+Register"},
+ {kind:"TARİHÎ HATIRA",text:"Efes'in limanı zamanla kıyıdan uzaklaştı; coğrafya şehrin kaderini değiştirdi.",source:"Efes'in yerleşim ve liman tarihi",note:"Kaystros Nehri'nin taşıdığı alüvyonlar kıyı çizgisini değiştirdi. Antik kentin limanları bu çevresel dönüşümle birlikte işlev değiştirdi.",url:"https://whc.unesco.org/en/list/1018/"},
+ {kind:"TARİHÎ HATIRA",text:"Kitâb-ı Bahriyye, Ege ve Akdeniz kıyılarını denizciler için haritalandırdı.",source:"Pîrî Reis · 1521",note:"Eser, Osmanlı denizcilik ve haritacılık tarihinin önemli portolan atlaslarından biridir.",url:"https://islamansiklopedisi.org.tr/kitab-i-bahriyye"},
+ {kind:"TAMU'DAN DÜŞÜNCE",text:"Bir bilgiyi ezberlemek başlangıçtır; onu kanıtla sınamak öğrenmenin kendisidir.",source:"TAMU düşünce notu",note:"Özgün bir TAMU metnidir; tarihî bir kişiye ait alıntı değildir."},
+ {kind:"TAMU'DAN DÜŞÜNCE",text:"Harita, yalnızca nerede olduğunu değil, dünyanın nasıl düşünüldüğünü de anlatır.",source:"TAMU düşünce notu · Coğrafya ve tarih",note:"Özgün bir TAMU metnidir; tarihî bir kişiye ait alıntı değildir."},
+ {kind:"TAMU'DAN DÜŞÜNCE",text:"Bir uygarlığı anlamak için yalnızca hükümdarlarına değil, gündelik hayatına da bak.",source:"TAMU düşünce notu · Tarih yöntemi",note:"Özgün bir TAMU metnidir; tarihî bir kişiye ait alıntı değildir."},
+ {kind:"TAMU'DAN DÜŞÜNCE",text:"İyi soru, araştırmanın yarısıdır. Diğer yarısı sabırla kanıt aramaktır.",source:"TAMU düşünce notu · Araştırma",note:"Özgün bir TAMU metnidir; tarihî bir kişiye ait alıntı değildir."},
+ {kind:"TAMU'DAN DÜŞÜNCE",text:"Bedenin gücü tekrarlarla, zihnin gücü merakla, karakterin gücü seçimlerle gelişir.",source:"TAMU düşünce notu · Beden, ilim, hikmet",note:"Özgün bir TAMU metnidir; tarihî bir kişiye ait alıntı değildir."},
+ {kind:"TAMU'DAN DÜŞÜNCE",text:"Üretmediğin bilgi sende durur; paylaştığın ve uyguladığın bilgi dünyaya karışır.",source:"TAMU düşünce notu · Öğrenme ve üretim",note:"Özgün bir TAMU metnidir; tarihî bir kişiye ait alıntı değildir."}
 ];
 const ranks=[{name:"Piyade Er",xp:0},{name:"Onbaşı",xp:100},{name:"Çavuş",xp:250},{name:"Uzman Çavuş",xp:450},{name:"Astsubay Çavuş",xp:700},{name:"Astsubay Kıdemli Çavuş",xp:1000},{name:"Teğmen",xp:1400},{name:"Üsteğmen",xp:1900},{name:"Yüzbaşı",xp:2500},{name:"Binbaşı",xp:3300},{name:"Yarbay",xp:4300},{name:"Albay",xp:5500}];
 const $=id=>document.getElementById(id),today=new Date();
@@ -37,7 +46,19 @@ state.days||={};state.weeks||={};state.notes||={};state.customTasks||=[];state.d
 const todayState=state.days[dateKey],weekState=state.weeks[weekKey];todayState.custom||={};
 function persist(){localStorage.setItem(storeKey,JSON.stringify(state));}
 function allPoints(){const taskPoints=Object.values(state.days).reduce((total,day)=>total+tasks.reduce((s,t)=>s+(day[t.id]?t.points:0),0)+state.customTasks.reduce((s,t)=>s+(day.custom?.[t.id]?t.points:0),0),0);const nutritionDays=(JSON.parse(localStorage.getItem("tamu-nutrition-v1")||"{}").days)||{};const nutritionPoints=Object.values(nutritionDays).reduce((s,d)=>s+Math.min(15,d.bonus||0),0);return taskPoints+nutritionPoints;}
-function renderQuote(){const start=new Date(2026,0,1),n=Math.floor((new Date(today.getFullYear(),today.getMonth(),today.getDate())-start)/86400000),q=quotes[((n%quotes.length)+quotes.length)%quotes.length];$("quoteText").textContent=q.text;$("quoteSource").textContent=q.source;$("quoteNote").textContent=q.note;const a=$("quoteLink");if(q.url){a.href=q.url;a.hidden=false;}else a.hidden=true;}
+function renderQuote(){
+  const slot=Math.floor(Date.now()/(30*60*1000));
+  const index=((slot%quotes.length)+quotes.length)%quotes.length;
+  const q=quotes[index];
+  $("quoteKicker").textContent=q.kind;
+  $("quoteText").textContent=q.text;
+  $("quoteSource").textContent=q.source;
+  $("quoteNote").textContent=q.note;
+  const a=$("quoteLink");
+  if(q.url){a.href=q.url;a.hidden=false;}else a.hidden=true;
+  $("quoteRotation").textContent="Her 30 dakikada yenilenir";
+}
+
 function renderSyllabus(){const host=$("syllabus");host.innerHTML="";syllabus.forEach((m,i)=>{const details=document.createElement("details");details.className="module";if(i===0)details.open=true;const summary=document.createElement("summary");summary.innerHTML=`<span class="module-weeks">${m.weeks}. HAFTA</span><b>${m.title}</b><span class="chevron">＋</span>`;const body=document.createElement("div");body.className="module-body";const ul=document.createElement("ul");m.items.forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.append(li);});const out=document.createElement("p");out.className="module-output";out.innerHTML=`<b>Dönem çıktısı:</b> ${m.output}`;body.append(ul,out);details.append(summary,body);host.append(details);});}
 function taskRow(t,done,onChange){const row=document.createElement("label");row.className="task"+(done?" done":"");const input=document.createElement("input");input.type="checkbox";input.checked=done;input.addEventListener("change",()=>onChange(input.checked));const main=document.createElement("div");main.className="task-main";const title=document.createElement("div");title.className="task-title";title.textContent=t.name;const detail=document.createElement("div");detail.className="task-detail";detail.textContent=t.detail||"Kişisel görev";main.append(title,detail);const points=document.createElement("span");points.className="points";points.textContent=`${done?t.points:0}/${t.points} ÜP`;row.append(input,main,points);return row;}
 function renderTasks(){let score=0;$("taskList").innerHTML="";tasks.forEach(t=>{const done=!!todayState[t.id];if(done)score+=t.points;$("taskList").append(taskRow(t,done,v=>{todayState[t.id]=v;persist();render();}));});$("customTaskList").innerHTML="";state.customTasks.forEach(t=>{const done=!!todayState.custom[t.id];if(done)score+=t.points;$("customTaskList").append(taskRow(t,done,v=>{todayState.custom[t.id]=v;persist();render();}));});$("todayScore").textContent=score;const xp=allPoints();$("totalXp").textContent=xp;let current=0;ranks.forEach((r,i)=>{if(xp>=r.xp)current=i;});const next=ranks[Math.min(current+1,ranks.length-1)],prev=ranks[current],top=current===ranks.length-1;$("rankPill").textContent=prev.name.toLocaleUpperCase("tr-TR");$("nextRank").textContent=top?"EN ÜST RÜTBE":next.name.toLocaleUpperCase("tr-TR");const span=top?1:next.xp-prev.xp,progress=top?100:Math.max(0,(xp-prev.xp)/span*100);$("rankProgress").textContent=top?`${xp} ÜP · Zirvedesin`:`${xp} / ${next.xp} ÜP`;$("progressBar").style.width=`${progress}%`;renderRanks(xp,current);}
@@ -46,7 +67,7 @@ function renderWeek(){const host=$("weekList");host.innerHTML="";let count=0;wee
 function render(){renderTasks();renderWeek();$("journal").value=state.notes[dateKey]||"";$("dateLabel").textContent=today.toLocaleDateString("tr-TR",{day:"numeric",month:"long"});persist();}
 $("addTaskForm").addEventListener("submit",e=>{e.preventDefault();const name=$("newTaskName").value.trim(),points=Math.max(5,Math.min(100,Number($("newTaskXp").value)||15));if(!name)return;state.customTasks.push({id:`custom_${Date.now()}_${Math.random().toString(36).slice(2,7)}`,name,detail:"Kişisel çalışma",points});$("newTaskName").value="";$("newTaskXp").value="15";persist();render();});
 $("saveNote").addEventListener("click",()=>{state.notes[dateKey]=$("journal").value;persist();$("saveStatus").textContent="Kaydedildi ✓";});
-renderQuote();renderSyllabus();render();if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+renderQuote();setInterval(renderQuote,30*60*1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)renderQuote();});renderSyllabus();render();if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
 
 
 // TAMU Research Centre: live scholarly metadata from OpenAlex and Crossref.
@@ -214,67 +235,3 @@ function setupArchive(){
   renderArchive();
 }
 setupResearch();setupArchive();
-
-
-// Nutrition and performance module. Food values are estimates entered by the user.
-const nutritionKey="tamu-nutrition-v1";
-let nutrition=JSON.parse(localStorage.getItem(nutritionKey)||"{}");
-nutrition.days||={};
-nutrition.targets||={calories:2400,protein:130,carbs:280,fat:75,water:2.5};
-function nutritionDay(){nutrition.days[dateKey]||={meals:[],water:0,balanced:false,workoutMeal:false};return nutrition.days[dateKey];}
-function saveNutrition(){localStorage.setItem(nutritionKey,JSON.stringify(nutrition));}
-function num(id){return Math.max(0,Number(document.getElementById(id).value)||0);}
-function renderNutrition(){
-  const day=nutritionDay(),totals=day.meals.reduce((a,m)=>({calories:a.calories+m.calories,protein:a.protein+m.protein,carbs:a.carbs+m.carbs,fat:a.fat+m.fat}),{calories:0,protein:0,carbs:0,fat:0});
-  const t=nutrition.targets;
-  document.getElementById("nutritionDate").textContent=today.toLocaleDateString("tr-TR",{day:"numeric",month:"short"});
-  document.getElementById("nutritionCalories").textContent=Math.round(totals.calories).toLocaleString("tr-TR");
-  document.getElementById("nutritionProtein").textContent=Math.round(totals.protein)+" g";
-  document.getElementById("nutritionCarbs").textContent=Math.round(totals.carbs)+" g";
-  document.getElementById("nutritionFat").textContent=Math.round(totals.fat)+" g";
-  const calLow=t.calories*.9,calHigh=t.calories*1.1,proteinOk=totals.protein>=t.protein*.9;
-  const inRange=totals.calories>=calLow&&totals.calories<=calHigh;
-  document.getElementById("nutritionTargetSummary").textContent=`Enerji hedef aralığı: ${Math.round(calLow)}–${Math.round(calHigh)} kcal · Protein hedefi: ${t.protein} g. ${inRange?"Enerji hedef aralığındasın.":totals.calories<calLow?"Henüz hedef aralığına ulaşmadın; aç kalmaya çalışma, ihtiyacına göre beslen.":"Enerji alımın hedef aralığının üzerinde; tek bir gün üzerinden karar verme."} ${proteinOk?"Protein hedefinle uyumlu.":"Protein hedefini gün boyunca öğünlere yaymayı düşünebilirsin."}`;
-  document.getElementById("waterSummary").textContent=`${day.water.toFixed(2)} / ${t.water.toFixed(2)} L`;
-  document.getElementById("waterBar").style.width=Math.min(100,day.water/t.water*100)+"%";
-  document.getElementById("nutritionBalanced").checked=!!day.balanced;
-  document.getElementById("nutritionWorkoutMeal").checked=!!day.workoutMeal;
-  const logBonus=day.meals.length>=3?5:0,balancedBonus=day.balanced?5:0,workoutBonus=day.workoutMeal?5:0,waterBonus=day.water>=t.water?3:0;
-  // The daily nutrition bonus is capped at 15 ÜP; hydration is tracked but not stacked beyond the cap.
-  const bonus=Math.min(15,logBonus+balancedBonus+workoutBonus+waterBonus);
-  day.bonus=bonus;saveNutrition();
-  document.getElementById("nutritionPoints").textContent=`Beslenme bonusu: ${bonus} / 15 ÜP`;
-  renderTasks();
-  document.getElementById("mealCount").textContent=`${day.meals.length} kayıt`;
-  const list=document.getElementById("mealList");list.innerHTML="";
-  if(!day.meals.length){list.innerHTML='<div class="empty-state">Bugün henüz öğün kaydı yok.</div>';}
-  day.meals.forEach((m,i)=>{
-    const row=document.createElement("div");row.className="meal-item";
-    const main=document.createElement("div");main.className="meal-item-main";
-    const name=document.createElement("div");name.className="meal-item-name";name.textContent=m.name;
-    const meta=document.createElement("div");meta.className="meal-item-meta";meta.textContent=`${m.type} · ${m.calories} kcal · P ${m.protein} g · K ${m.carbs} g · Y ${m.fat} g${m.estimate?" · tahmini":""}`;
-    main.append(name,meta);
-    const actions=document.createElement("div");actions.className="meal-item-actions";const del=document.createElement("button");del.type="button";del.textContent="Sil";del.addEventListener("click",()=>{day.meals.splice(i,1);saveNutrition();renderNutrition();});
-    actions.append(del);row.append(main,actions);list.append(row);
-  });
-}
-function setupNutrition(){
-  const form=document.getElementById("mealForm");if(!form)return;
-  const t=nutrition.targets;
-  document.getElementById("targetCalories").value=t.calories;document.getElementById("targetProtein").value=t.protein;document.getElementById("targetCarbs").value=t.carbs;document.getElementById("targetFat").value=t.fat;document.getElementById("targetWater").value=t.water;
-  form.addEventListener("submit",e=>{
-    e.preventDefault();const day=nutritionDay();
-    day.meals.push({id:"meal_"+Date.now(),type:document.getElementById("mealType").value,name:document.getElementById("mealName").value.trim(),calories:num("mealKcal"),protein:num("mealProtein"),carbs:num("mealCarbs"),fat:num("mealFat"),estimate:document.getElementById("mealEstimate").checked,createdAt:Date.now()});
-    form.reset();document.getElementById("mealEstimate").checked=true;saveNutrition();renderNutrition();
-  });
-  document.getElementById("waterPlus").addEventListener("click",()=>{const d=nutritionDay();d.water=Math.round((d.water+.25)*100)/100;saveNutrition();renderNutrition();});
-  document.getElementById("waterMinus").addEventListener("click",()=>{const d=nutritionDay();d.water=Math.max(0,Math.round((d.water-.25)*100)/100);saveNutrition();renderNutrition();});
-  document.getElementById("nutritionBalanced").addEventListener("change",e=>{nutritionDay().balanced=e.target.checked;saveNutrition();renderNutrition();});
-  document.getElementById("nutritionWorkoutMeal").addEventListener("change",e=>{nutritionDay().workoutMeal=e.target.checked;saveNutrition();renderNutrition();});
-  document.getElementById("nutritionTargetsForm").addEventListener("submit",e=>{
-    e.preventDefault();nutrition.targets={calories:Math.max(1000,num("targetCalories")),protein:Math.max(20,num("targetProtein")),carbs:Math.max(30,num("targetCarbs")),fat:Math.max(20,num("targetFat")),water:Math.max(.5,num("targetWater"))};saveNutrition();renderNutrition();
-    document.getElementById("nutritionTargetSummary").textContent+=" Hedeflerin kaydedildi.";
-  });
-  renderNutrition();
-}
-setupNutrition();

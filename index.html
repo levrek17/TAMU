@@ -8,7 +8,7 @@
 </head>
 <body><main class="app">
   <header class="topbar"><div class="brand"><img class="brand-mark" src="icon.svg" alt="Tulpar amblemi"><div><div class="eyebrow">BEDEN · İLİM · HİKMET</div><h1>TAMU</h1></div></div><div class="rank-pill" id="rankPill">PİYADE ER</div></header>
-  <section class="quote-card"><div class="quote-kicker">BUGÜNÜN TARİHÎ HATIRASI</div><blockquote id="quoteText">Yükleniyor…</blockquote><div class="quote-source" id="quoteSource"></div><div class="quote-note" id="quoteNote"></div><a class="quote-link" id="quoteLink" target="_blank" rel="noopener" hidden>Kaynak aktarımını oku ↗</a></section>
+  <section class="quote-card"><div class="quote-kicker" id="quoteKicker">TARİHÎ HATIRA</div><blockquote id="quoteText">Yükleniyor…</blockquote><div class="quote-source" id="quoteSource"></div><div class="quote-note" id="quoteNote"></div><a class="quote-link" id="quoteLink" target="_blank" rel="noopener" hidden>Kaynağı incele ↗</a><div class="quote-rotation" id="quoteRotation">Her 30 dakikada yenilenir</div></section>
   <section class="welcome"><div><div class="eyebrow">BÜTÜNCÜL EĞİTİM PROGRAMI</div><h2>Bilgini derinleştir. Becerini geliştir. Üret.</h2><p>Akademik yaklaşım · Dengeli müfredat · Günlük 120 dakika</p></div></section>
   <section class="stats">
     <article class="stat-card"><span>BUGÜNKÜ ÜP</span><strong id="todayScore">0</strong></article>
@@ -123,61 +123,7 @@
   </section>
 
 
-  <section class="panel nutrition-panel">
-    <div class="section-heading">
-      <div><div class="eyebrow">GYMNASIUM · PERFORMANS BESLENMESİ</div><h2>Beslenme ve iyi oluş</h2></div>
-      <span class="muted" id="nutritionDate"></span>
-    </div>
-    <p class="hint">Hedefimiz kuvvet, kondisyon ve toparlanmayı desteklemek. Kalori hedefi bir sınav değildir; az yemek veya öğün atlamak puan kazandırmaz.</p>
-    <div class="nutrition-stats">
-      <article class="nutrition-stat"><span>ENERJİ</span><strong id="nutritionCalories">0</strong><small>kcal · tahmini</small></article>
-      <article class="nutrition-stat"><span>PROTEİN</span><strong id="nutritionProtein">0 g</strong><small>Günlük toplam</small></article>
-      <article class="nutrition-stat"><span>KARBONHİDRAT</span><strong id="nutritionCarbs">0 g</strong><small>Günlük toplam</small></article>
-      <article class="nutrition-stat"><span>YAĞ</span><strong id="nutritionFat">0 g</strong><small>Günlük toplam</small></article>
-    </div>
-    <div class="nutrition-target" id="nutritionTargetSummary">Kişisel hedeflerini Ayarlar bölümünden belirle.</div>
-    <div class="nutrition-water">
-      <div class="section-heading"><b>Su takibi</b><span id="waterSummary">0 / 2.0 L</span></div>
-      <div class="water-controls"><button type="button" id="waterMinus" class="small-control">−</button><div class="water-track"><i id="waterBar"></i></div><button type="button" id="waterPlus" class="small-control">+ 250 ml</button></div>
-    </div>
-    <div class="nutrition-form-wrap">
-      <h3>Öğün kaydı ekle</h3>
-      <form id="mealForm" class="meal-form">
-        <label>Öğün<select id="mealType"><option>Kahvaltı</option><option>Öğle</option><option>Akşam</option><option>Ara öğün</option><option>Antrenman öncesi</option><option>Antrenman sonrası</option></select></label>
-        <label>Yiyecek / içecek<input id="mealName" maxlength="100" placeholder="Örn. 2 yumurta, peynir, tam buğday ekmeği" required></label>
-        <div class="meal-input-grid">
-          <label>Kalori (kcal)<input id="mealKcal" type="number" min="0" max="5000" step="1" placeholder="Yaklaşık" required></label>
-          <label>Protein (g)<input id="mealProtein" type="number" min="0" max="500" step="0.1" placeholder="İsteğe bağlı"></label>
-          <label>Karbonhidrat (g)<input id="mealCarbs" type="number" min="0" max="700" step="0.1" placeholder="İsteğe bağlı"></label>
-          <label>Yağ (g)<input id="mealFat" type="number" min="0" max="300" step="0.1" placeholder="İsteğe bağlı"></label>
-        </div>
-        <label class="inline-check"><input id="mealEstimate" type="checkbox" checked> Besin değerleri tahminidir</label>
-        <button class="button" id="mealSubmit" type="submit">Öğünü kaydet</button>
-      </form>
-      <p class="hint">İlk sürümde değerleri etiketten veya güvenilir bir besin kaynağından giriyorsun. Otomatik fotoğraf tanıma ve veri tabanı entegrasyonu sonraki aşama.</p>
-    </div>
-    <div class="section-heading meal-heading"><h3>Bugünkü öğünler</h3><span class="muted" id="mealCount">0 kayıt</span></div>
-    <div id="mealList" class="meal-list"><div class="empty-state">Bugün henüz öğün kaydı yok.</div></div>
-    <div class="nutrition-bottom">
-      <label class="inline-check"><input type="checkbox" id="nutritionBalanced"> Bugün dengeli öğünler oluşturmaya özen gösterdim</label>
-      <label class="inline-check"><input type="checkbox" id="nutritionWorkoutMeal"> Antrenman öncesi/sonrası beslenmeme dikkat ettim</label>
-      <div class="nutrition-points" id="nutritionPoints">Beslenme bonusu: 0 / 15 ÜP</div>
-    </div>
-    <div class="nutrition-settings">
-      <details>
-        <summary>Performans hedeflerimi düzenle</summary>
-        <form id="nutritionTargetsForm" class="meal-input-grid target-grid">
-          <label>Günlük enerji hedefi (kcal)<input id="targetCalories" type="number" min="1000" max="6000" step="50"></label>
-          <label>Protein hedefi (g)<input id="targetProtein" type="number" min="20" max="350" step="5"></label>
-          <label>Karbonhidrat hedefi (g)<input id="targetCarbs" type="number" min="30" max="800" step="5"></label>
-          <label>Yağ hedefi (g)<input id="targetFat" type="number" min="20" max="250" step="5"></label>
-          <label>Su hedefi (L)<input id="targetWater" type="number" min="0.5" max="8" step="0.25"></label>
-          <button class="button" type="submit">Hedefleri kaydet</button>
-        </form>
-        <p class="hint">Bunlar kişisel takip hedefleridir, tıbbi reçete değildir. Performans, antrenman yükü, iklim ve bireysel ihtiyaçlara göre değişebilir. Kişisel hedef belirlerken gerekirse diyetisyenden destek al.</p>
-      </details>
-    </div>
-  </section>
+
 
   <section class="panel"><div class="section-heading"><div><div class="eyebrow">TERFİ CETVELİ</div><h2>Rütbe yolculuğun</h2></div></div><p class="hint rank-disclaimer">Rütbeler oyunlaştırılmış ilerleme adlarıdır; gerçek askerî terfi sistemi değildir.</p><div id="rankList" class="rank-list"></div></section>
   <footer>TAMU BETA 0.5 · TULPAR · ÜLGEN POINT · Kayıtlar bu cihazda saklanır.</footer>
